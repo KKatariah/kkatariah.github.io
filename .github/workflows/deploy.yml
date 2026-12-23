@@ -26,8 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_LASTFM_API_KEY: ${{ secrets.NEXT_PUBLIC_LASTFM_API_KEY }}
-          NEXT_PUBLIC_LASTFM_USER: ${{ secrets.NEXT_PUBLIC_LASTFM_USER }}
+          NEXT_PUBLIC_LISTENBRAINZ_USER: ${{ secrets.NEXT_PUBLIC_LISTENBRAINZ_USER }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

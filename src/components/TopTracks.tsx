@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getTopTracks, type Period, type Track } from "@/lib/lastfm";
+import { getTopTracks, type Period, type Track } from "@/lib/listenbrainz";
 import Button from "./ui/Button";
 
 const periods: [Period, string][] = [
-	["7day", "Week"],
-	["1month", "Month"],
-	["12month", "Year"],
-	["overall", "All Time"],
+	["week", "Week"],
+	["month", "Month"],
+	["year", "Year"],
+	["all_time", "All Time"],
 ];
 
 /** Most-played tracks, with inventory-style tabs for the time range. */
 export default function TopTracks() {
-	const [period, setPeriod] = useState<Period>("1month");
+	const [period, setPeriod] = useState<Period>("month");
 	const [tracks, setTracks] = useState<Track[] | null>(null);
 	const [error, setError] = useState(false);
 
@@ -47,8 +47,8 @@ export default function TopTracks() {
 				<p className="muted">Nothing played in this time.</p>
 			) : (
 				<ol className="track-list">
-					{tracks.map((track) => (
-						<li key={track.url} className="stat-row">
+					{tracks.map((track, i) => (
+						<li key={`${track.url}-${i}`} className="stat-row">
 							<span>
 								<a href={track.url}>{track.name}</a> <span className="muted">by {track.artist}</span>
 							</span>

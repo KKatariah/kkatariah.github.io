@@ -3,7 +3,7 @@ import NowPlaying from "@/components/NowPlaying";
 import Panel from "@/components/Panel";
 import TopTracks from "@/components/TopTracks";
 import Frame from "@/components/ui/Frame";
-import { lastfmConfigured } from "@/lib/lastfm";
+import { listenbrainzConfigured } from "@/lib/listenbrainz";
 
 export const metadata: Metadata = { title: "Music" };
 
@@ -14,7 +14,7 @@ export default function MusicPage() {
 				What I&apos;m listening to right now, and what I&apos;ve had on repeat lately. Updates live from my
 				Spotify (via Last.fm).
 			</p>
-			{lastfmConfigured ? (
+			{listenbrainzConfigured ? (
 				<>
 					<Frame>
 						<h2>Now Playing</h2>

@@ -18,13 +18,12 @@ npm run build   # static site in out/ (copy its contents to the web server)
 Colours in `globals.css` are the game's own UI palette from `Morrowind.ini`. Body text uses [Pelagiad](https://github.com/Isaskar/Pelagiad) (SIL OFL 1.1, licence in `public/fonts/`).
 - `legacy/`: the original static HTML version, kept for reference
 
-## Music page (Last.fm)
+## Music page (ListenBrainz)
 
-The Music page shows what I'm listening to via [Last.fm](https://www.last.fm) (Spotify → Settings → connect Last.fm to scrobble). Get an API key from [Last.fm's API page](https://www.last.fm/api/account/create), then create `.env.local`:
+The Music page shows what I'm listening to via [ListenBrainz](https://listenbrainz.org). Sign in there with a MusicBrainz account, then connect Spotify under Settings > Connect services. Reading listens needs no API key, only the username. Create `.env.local`:
 
 ```sh
-NEXT_PUBLIC_LASTFM_API_KEY=your_api_key
-NEXT_PUBLIC_LASTFM_USER=your_lastfm_username
+NEXT_PUBLIC_LISTENBRAINZ_USER=your_listenbrainz_username
 ```
 
-Set the same two variables on the host. Without them the page shows a short "coming soon" note.
+Set the same variable as a GitHub Actions secret for the deploy. Without it the page shows a short "coming soon" note. Top track stats are recalculated about once a day, so they lag behind Now Playing.
