@@ -20,7 +20,7 @@ export default function MapNav() {
 						content={
 							<>
 								<strong>{l.town}</strong>
-								{l.page} — {l.blurb}
+								{l.page}: {l.blurb}
 							</>
 						}
 					>

@@ -109,7 +109,7 @@ const spells: [string, string][] = knownSpells.map((spell) => [
 // Projects as inventory items — the game's tabs, mapped to kinds of work
 const categories = ["Weapons", "Apparel", "Magic", "Misc"];
 const items: Item[] = [
-	{ name: "This Website", category: "Weapons", description: "Next.js, React, and far too many border images." },
+	{ name: "This Website", category: "Weapons", description: "Made with Next.js and React." },
 	{ name: "Minecolonies Planner", category: "Weapons", description: "Plan your colony before you build it.", href: "https://kkatariah.com/" },
 	{ name: "Fashion Designs", category: "Apparel", description: "Clothing designs. Coming soon." },
 	{ name: "Dunmer Skin Pack", category: "Apparel", description: "Dunmer skins for Minecolonies colonists. Coming soon.", href: "/minecolonies" },
