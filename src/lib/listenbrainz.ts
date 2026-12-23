@@ -89,14 +89,20 @@ function toTrack(listen: Listen, nowPlaying: boolean): Track {
 	};
 }
 
-/** The track playing right now, or the last one played. */
+/**
+ * The track playing right now, or the last one played.
+ * Asks for both at once; if one request fails, answers from the other. Throws only if both fail.
+ */
 export async function getLatestTrack(): Promise<Track | null> {
-	const [playing, recent] = await Promise.all([
+	const [playing, recent] = await Promise.allSettled([
 		call(`/user/${user()}/playing-now`),
 		call(`/user/${user()}/listens?count=1`),
 	]);
-	const current: Listen | undefined = playing?.listens?.[0];
-	const last: Listen | undefined = recent?.listens?.[0];
+	if (playing.status === "rejected" && recent.status === "rejected") throw recent.reason;
+	const current: Listen | undefined = playing.status === "fulfilled" ? playing.value?.listens?.[0] : undefined;
+	const last: Listen | undefined = recent.status === "fulfilled" ? recent.value?.listens?.[0] : undefined;
+	// Nothing playing and the history request failed: we can't tell what was last played
+	if (!current && recent.status === "rejected") throw recent.reason;
 	if (current) {
 		const track = toTrack(current, true);
 		// "Playing now" entries carry no cover art; borrow it from the last listen when it's the same song
